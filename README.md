@@ -73,25 +73,4 @@ The signal: compute a rolling z-score of the spread. When the spread is unusuall
 cheap (`z ≤ −1`) go long the crack; when it's unusually rich (`z ≥ +1`) go short;
 flatten when it reverts (`|z| ≤ 0.25`). Hold-through hysteresis reduces churn.
 
-## Things to know cold (interviewers will probe these)
 
-- **No look-ahead.** The position is `shift(1)`-ed before it meets the next day's
-  price move, so you never trade on information you didn't have yet. This is the
-  single most common way student backtests lie.
-- **Costs matter.** Every position change pays a per-barrel cost. A strategy that
-  only works at zero cost isn't a strategy.
-- **Known simplification.** PnL is modelled on the crack *level*; in reality you'd
-  trade three futures legs (long 2 RB + 1 HO, short 3 CL) with their own
-  roll/margin mechanics. Stating where your model ends is a strength.
-- **Overfitting.** The z-score window and entry/exit thresholds are parameters.
-  Report results across a range of them, not just the best one, and keep an
-  out-of-sample period you never touched while building.
-
-## Honest extensions (each makes it more *yours*)
-
-- Split into in-sample / out-of-sample; show the strategy survives out of sample.
-- Add a seasonal overlay (gasoline cracks are seasonally strong pre-summer).
-- Parameter-sensitivity heatmap over window × entry threshold.
-- Trade the three real futures legs instead of the spread level.
-- Wrap it in a Streamlit dashboard (you already know Streamlit) with a live
-  spread monitor and adjustable thresholds.
